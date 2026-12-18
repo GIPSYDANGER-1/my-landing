@@ -1,8 +1,13 @@
 export const siteContent = {
   brand: 'One TCG',
+  theme: {
+    lightLabel: '라이트 모드',
+    darkLabel: '다크 모드',
+  },
   nav: [
     { label: '문제', href: '#pain' },
     { label: '이용 방법', href: '#steps' },
+    { label: '자주 묻는 질문', href: '#faq' },
     { label: '핵심 기능', href: '#features' },
   ],
   hero: {
@@ -10,6 +15,7 @@ export const siteContent = {
     title: '카드 한 장의 등급부터 자산 현황까지',
     description:
       '촬영 한 번으로 예상 등급과 원화 시세를 확인하고, 카드는 디지털 바인더에 정리해 보세요.',
+    cta: '대기자 등록하기',
   },
   pain: {
     kicker: 'FOR COLLECTORS',
@@ -57,6 +63,24 @@ export const siteContent = {
       },
     ],
   },
+  faq: {
+    kicker: 'FAQ',
+    title: '자주 묻는 질문',
+    items: [
+      {
+        question: 'One TCG는 어떤 카드를 지원하나요?',
+        answer: '한국판, 영어판, 일본판 카드의 인식을 지원할 예정입니다.',
+      },
+      {
+        question: '예상 등급은 실제 등급과 동일한가요?',
+        answer: '예상 등급은 공개된 판정 기준을 참고한 정보이며 실제 그레이딩 결과를 보장하지 않습니다.',
+      },
+      {
+        question: '시세 정보는 어떤 기준으로 제공되나요?',
+        answer: '국내외 거래가와 시장 데이터를 원화로 확인할 수 있으며, 참고용 정보로 제공됩니다.',
+      },
+    ],
+  },
   features: {
     kicker: 'CORE FEATURES',
     title: '한국판과 해외판 컬렉션을 한곳에서',
@@ -86,6 +110,11 @@ export const siteContent = {
     kicker: 'COMING SOON',
     title: 'One TCG의 출시 소식을 가장 먼저 받아보세요',
     description: '이메일을 남기고 오픈 알림을 신청하세요.',
+    placeholder: '이메일 주소',
+    button: '등록하기',
+    error: '올바른 이메일 주소를 입력해 주세요.',
+    done: '대기자 등록이 완료되었습니다.',
+    countTemplate: '이 브라우저에서 등록된 대기자: {count}명',
   },
   footer: '© 2026 One TCG. All rights reserved.',
 }

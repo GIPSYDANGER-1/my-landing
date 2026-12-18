@@ -1,5 +1,7 @@
 import './App.css'
+import { useEffect, useState } from 'react'
 import { siteContent } from './content'
+import Waitlist from './components/Waitlist'
 
 function FeatureIcon({ name }) {
   if (name === 'scan') {
@@ -24,7 +26,31 @@ function FeatureIcon({ name }) {
 }
 
 function App() {
-  const { hero, pain, steps, features, waitlist, nav, brand, footer } = siteContent
+  const { hero, pain, steps, faq, features, waitlist, nav, brand, footer, theme } = siteContent
+  const [themeMode, setThemeMode] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem('one-tcg-theme')
+      if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme
+    } catch {
+      // Storage can be unavailable; fall back to the system preference.
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = themeMode
+    try {
+      localStorage.setItem('one-tcg-theme', themeMode)
+    } catch {
+      // Theme changes still work for the current session if storage is unavailable.
+    }
+  }, [themeMode])
+
+  function toggleTheme() {
+    setThemeMode((current) => (current === 'dark' ? 'light' : 'dark'))
+  }
+
+  const themeLabel = themeMode === 'dark' ? theme.lightLabel : theme.darkLabel
 
   return (
     <>
@@ -39,6 +65,15 @@ function App() {
               <a key={item.href} href={item.href}>{item.label}</a>
             ))}
           </nav>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            <span aria-hidden="true">{themeMode === 'dark' ? '☀' : '☾'}</span>
+          </button>
           <a className="header-cta" href="#waitlist">출시 알림</a>
         </div>
       </header>
@@ -50,6 +85,7 @@ function App() {
               <p className="kicker">{hero.kicker}</p>
               <h1>{hero.title}</h1>
               <p className="hero-description">{hero.description}</p>
+              <a className="hero-cta" href="#waitlist">{hero.cta}</a>
             </div>
 
             <div className="hero-visual" aria-label="One TCG 카드 관리 미리보기">
@@ -131,6 +167,23 @@ function App() {
           </div>
         </section>
 
+        <section className="section faq-section" id="faq">
+          <div className="section-heading">
+            <p className="kicker">{faq.kicker}</p>
+            <h2>{faq.title}</h2>
+          </div>
+          <div className="faq-list">
+            {faq.items.map((item) => (
+              <details className="faq-item" key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <Waitlist content={waitlist} />
+
         <section className="section features-section" id="features">
           <div className="section-heading">
             <p className="kicker">{features.kicker}</p>
@@ -149,11 +202,6 @@ function App() {
           <p className="disclaimer">※ {features.disclaimer}</p>
         </section>
 
-        <section className="waitlist" id="waitlist">
-          <p className="kicker">{waitlist.kicker}</p>
-          <h2>{waitlist.title}</h2>
-          <p>{waitlist.description}</p>
-        </section>
       </main>
 
       <footer>
